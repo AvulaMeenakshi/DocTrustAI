@@ -1,0 +1,17 @@
+# Employee Benefits Summary
+
+## Health insurance
+
+The company pays 80 percent of the health insurance premium for employees.
+
+Dependents are covered at 60 percent of the premium.
+
+## Retirement
+
+The 401(k) match is 100 percent of contributions up to 4 percent of salary.
+
+## Wellness and learning
+
+The wellness allowance is $500 annually.
+
+The learning budget is $1,200 per year for courses and conferences.

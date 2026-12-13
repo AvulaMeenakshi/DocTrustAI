@@ -1,0 +1,2 @@
+# Grounding regression
+The original validator accepted a claim that reversed permission to work remotely because it checked only the presence of the quote and numbers. The new validator requires an exact full evidence unit (or deterministic table rendering). tests/test_grounding_regression.py checks the contradictory claim and positive control. evidence/grounding-test.txt records the actual passing test. This is a code-level regression, not a completed OpenRouter embeddings retrieval experiment.

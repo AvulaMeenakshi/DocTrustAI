@@ -1,0 +1,16 @@
+{
+  "min": {
+    "recall_at_5": 0.90,
+    "mrr": 0.70,
+    "chunk_hit_at_5": 0.90,
+    "answer_correctness": 0.90,
+    "citation_accuracy": 0.95,
+    "faithfulness": 0.98,
+    "refusal_accuracy": 1.0
+  },
+  "max": {
+    "permission_leak_rate": 0.0,
+    "latency_p50_ms": 1500,
+    "latency_p95_ms": 5000
+  }
+}

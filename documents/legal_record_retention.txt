@@ -1,0 +1,9 @@
+# Record Retention Schedule
+
+## Retention periods
+
+Financial records are retained for 7 years.
+
+HR records are retained for 6 years after termination.
+
+Email is retained for 3 years unless a legal hold applies.

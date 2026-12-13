@@ -1,0 +1,17 @@
+# Testing Standards
+
+## Coverage
+
+Minimum unit test coverage is 80 percent for new services.
+
+## Code review
+
+Every pull request needs 2 approvals before merge.
+
+## Flaky tests
+
+A test is quarantined after 3 flaky failures in a week.
+
+## Load testing
+
+Load tests are required before every major release.

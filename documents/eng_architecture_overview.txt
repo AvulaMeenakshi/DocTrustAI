@@ -1,0 +1,18 @@
+# Platform Architecture Overview
+
+## Services
+
+The platform runs as 14 microservices behind a single API gateway.
+
+The API gateway limits each key to 1,000 requests per minute.
+
+| Service | Owner team |
+| Billing | Payments team |
+| Identity | Platform team |
+| Search | Discovery team |
+
+## Data stores
+
+The primary database is PostgreSQL 15 with 2 read replicas.
+
+Kafka is the event bus for asynchronous messaging.

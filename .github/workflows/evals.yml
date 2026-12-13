@@ -1,0 +1,151 @@
+name: evals
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    name: Offline Quality and Security Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate dataset consistency
+        run: python -m evals.validate_dataset
+
+      - name: Run automated tests
+        run: pytest -q
+
+      - name: Offline retrieval and security gate
+        run: python -m evals.run_evals --offline-safety-only --report
+        env:
+          DOCTRUST_EMBEDDER: hashing
+
+      - name: Verify permission regression is rejected
+        env:
+          DOCTRUST_EMBEDDER: hashing
+        run: |
+          set +e
+
+          python -m evals.run_evals \
+            --offline-safety-only \
+            --inject filter_bypass > regression.log 2>&1
+
+          status=$?
+
+          set -e
+
+          if [ "$status" -eq 0 ]; then
+            echo "ERROR: Permission regression was not detected"
+            exit 1
+          fi
+
+          if ! grep -q "Failed gates" regression.log ||
+             ! grep -Eq 'permission_leak_rate=.*above the maximum' regression.log; then
+            echo "ERROR: Expected permission leakage gate failure was not confirmed"
+            exit 1
+          fi
+
+          echo "PASS: Permission regression correctly rejected"
+
+          echo "## Security Regression Verification" >> "$GITHUB_STEP_SUMMARY"
+          echo "Intentional permission-filter bypass correctly rejected." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish offline metrics
+        if: always()
+        run: |
+          echo "## Offline Evaluation Metrics" >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -f results/offline/hashing/metrics.md ]; then
+            cat results/offline/hashing/metrics.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Offline metrics report unavailable." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload offline metrics
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: results/offline/hashing/metrics.md
+          retention-days: 7
+
+  live-llm-evals:
+    name: Full Live OpenRouter Quality Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Require trusted execution and configured secret
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TRUSTED: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          if [ "$TRUSTED" != "true" ]; then
+            echo "ERROR: Full live gate requires a trusted execution context"
+            exit 1
+          fi
+
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "ERROR: OPENROUTER_API_KEY repository secret is missing"
+            exit 1
+          fi
+
+          echo "Trusted execution and required secret verified."
+
+      - name: Run full live OpenRouter evaluation
+        run: python -m evals.run_evals --live --report
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: openai/gpt-4o-mini
+          OPENROUTER_EMBEDDING_MODEL: openai/text-embedding-3-small
+          DOCTRUST_EMBEDDER: openrouter
+
+      - name: Publish live metrics
+        if: always()
+        run: |
+          echo "## Live OpenRouter Evaluation Metrics" >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -f results/live/openrouter/metrics.md ]; then
+            cat results/live/openrouter/metrics.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Live metrics report unavailable." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload live metrics
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-results
+          path: results/live/openrouter/metrics.md
+          retention-days: 7

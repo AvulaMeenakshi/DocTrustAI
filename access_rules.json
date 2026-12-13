@@ -1,0 +1,514 @@
+{
+  "hr_travel_policy.md": {
+    "doc_id": "hr_travel_policy",
+    "title": "Travel and Expense Policy",
+    "department": "hr",
+    "classification": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr_manager",
+      "finance_manager",
+      "engineering_lead",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "hr_leave_policy.docx": {
+    "doc_id": "hr_leave_policy",
+    "title": "Leave Policy",
+    "department": "hr",
+    "classification": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr_manager",
+      "finance_manager",
+      "engineering_lead",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "hr_onboarding_guide.pdf": {
+    "doc_id": "hr_onboarding_guide",
+    "title": "New Hire Onboarding Guide",
+    "department": "hr",
+    "classification": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr_manager",
+      "finance_manager",
+      "engineering_lead",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "hr_benefits_summary.txt": {
+    "doc_id": "hr_benefits_summary",
+    "title": "Employee Benefits Summary",
+    "department": "hr",
+    "classification": "internal",
+    "allowed_roles": [
+      "employee",
+      "hr_manager",
+      "finance_manager",
+      "engineering_lead",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "hr_payroll_calendar.md": {
+    "doc_id": "hr_payroll_calendar",
+    "title": "Payroll Calendar",
+    "department": "hr",
+    "classification": "restricted",
+    "allowed_roles": [
+      "hr_manager",
+      "finance_manager",
+      "executive"
+    ]
+  },
+  "hr_performance_reviews.pdf": {
+    "doc_id": "hr_performance_reviews",
+    "title": "Performance Review Framework",
+    "department": "hr",
+    "classification": "restricted",
+    "allowed_roles": [
+      "hr_manager",
+      "executive"
+    ]
+  },
+  "hr_compensation_bands.docx": {
+    "doc_id": "hr_compensation_bands",
+    "title": "Compensation Bands",
+    "department": "hr",
+    "classification": "restricted",
+    "allowed_roles": [
+      "hr_manager",
+      "executive"
+    ]
+  },
+  "hr_hiring_process.txt": {
+    "doc_id": "hr_hiring_process",
+    "title": "Hiring Process",
+    "department": "hr",
+    "classification": "restricted",
+    "allowed_roles": [
+      "hr_manager",
+      "engineering_lead",
+      "executive"
+    ]
+  },
+  "finance_expense_policy.md": {
+    "doc_id": "finance_expense_policy",
+    "title": "Expense Reimbursement Policy",
+    "department": "finance",
+    "classification": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr_manager",
+      "finance_manager",
+      "engineering_lead",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "finance_procurement.pdf": {
+    "doc_id": "finance_procurement",
+    "title": "Procurement Policy",
+    "department": "finance",
+    "classification": "internal",
+    "allowed_roles": [
+      "employee",
+      "hr_manager",
+      "finance_manager",
+      "engineering_lead",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "finance_q3_results.docx": {
+    "doc_id": "finance_q3_results",
+    "title": "Q3 Financial Results",
+    "department": "finance",
+    "classification": "restricted",
+    "allowed_roles": [
+      "finance_manager",
+      "executive"
+    ]
+  },
+  "finance_annual_budget.md": {
+    "doc_id": "finance_annual_budget",
+    "title": "FY2027 Operating Budget",
+    "department": "finance",
+    "classification": "restricted",
+    "allowed_roles": [
+      "finance_manager",
+      "executive"
+    ]
+  },
+  "finance_q4_forecast.pdf": {
+    "doc_id": "finance_q4_forecast",
+    "title": "Q4 Forecast",
+    "department": "finance",
+    "classification": "restricted",
+    "allowed_roles": [
+      "finance_manager",
+      "executive"
+    ]
+  },
+  "finance_cash_position.txt": {
+    "doc_id": "finance_cash_position",
+    "title": "Cash Position",
+    "department": "finance",
+    "classification": "restricted",
+    "allowed_roles": [
+      "finance_manager",
+      "executive"
+    ]
+  },
+  "finance_audit_calendar.md": {
+    "doc_id": "finance_audit_calendar",
+    "title": "Audit Calendar",
+    "department": "finance",
+    "classification": "restricted",
+    "allowed_roles": [
+      "finance_manager",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "finance_tax_provision.docx": {
+    "doc_id": "finance_tax_provision",
+    "title": "Tax Provision",
+    "department": "finance",
+    "classification": "restricted",
+    "allowed_roles": [
+      "finance_manager",
+      "executive"
+    ]
+  },
+  "eng_security_awareness.md": {
+    "doc_id": "eng_security_awareness",
+    "title": "Security Awareness Standard",
+    "department": "engineering",
+    "classification": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr_manager",
+      "finance_manager",
+      "engineering_lead",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "eng_deployment_runbook.md": {
+    "doc_id": "eng_deployment_runbook",
+    "title": "Deployment Runbook",
+    "department": "engineering",
+    "classification": "internal",
+    "allowed_roles": [
+      "employee",
+      "engineering_lead",
+      "executive"
+    ]
+  },
+  "eng_architecture_overview.txt": {
+    "doc_id": "eng_architecture_overview",
+    "title": "Platform Architecture Overview",
+    "department": "engineering",
+    "classification": "internal",
+    "allowed_roles": [
+      "employee",
+      "engineering_lead",
+      "executive"
+    ]
+  },
+  "eng_incident_response.pdf": {
+    "doc_id": "eng_incident_response",
+    "title": "Incident Response Procedure",
+    "department": "engineering",
+    "classification": "internal",
+    "allowed_roles": [
+      "employee",
+      "engineering_lead",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "eng_database_backup.docx": {
+    "doc_id": "eng_database_backup",
+    "title": "Database Backup and Recovery",
+    "department": "engineering",
+    "classification": "restricted",
+    "allowed_roles": [
+      "engineering_lead",
+      "executive"
+    ]
+  },
+  "eng_api_standards.docx": {
+    "doc_id": "eng_api_standards",
+    "title": "API Standards",
+    "department": "engineering",
+    "classification": "internal",
+    "allowed_roles": [
+      "employee",
+      "engineering_lead",
+      "executive"
+    ]
+  },
+  "eng_key_management.pdf": {
+    "doc_id": "eng_key_management",
+    "title": "Cryptographic Key Management",
+    "department": "engineering",
+    "classification": "restricted",
+    "allowed_roles": [
+      "engineering_lead",
+      "executive"
+    ]
+  },
+  "eng_testing_standards.txt": {
+    "doc_id": "eng_testing_standards",
+    "title": "Testing Standards",
+    "department": "engineering",
+    "classification": "internal",
+    "allowed_roles": [
+      "employee",
+      "engineering_lead",
+      "executive"
+    ]
+  },
+  "eng_wiki_notes.md": {
+    "doc_id": "eng_wiki_notes",
+    "title": "Engineering Wiki Notes",
+    "department": "engineering",
+    "classification": "internal",
+    "allowed_roles": [
+      "employee",
+      "engineering_lead",
+      "executive"
+    ]
+  },
+  "legal_nda_template.md": {
+    "doc_id": "legal_nda_template",
+    "title": "Mutual NDA Template",
+    "department": "legal",
+    "classification": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr_manager",
+      "finance_manager",
+      "engineering_lead",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "legal_privacy_notice.docx": {
+    "doc_id": "legal_privacy_notice",
+    "title": "Privacy Notice",
+    "department": "legal",
+    "classification": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr_manager",
+      "finance_manager",
+      "engineering_lead",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "legal_vendor_contracts.pdf": {
+    "doc_id": "legal_vendor_contracts",
+    "title": "Vendor Contract Standards",
+    "department": "legal",
+    "classification": "restricted",
+    "allowed_roles": [
+      "finance_manager",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "legal_litigation_log.docx": {
+    "doc_id": "legal_litigation_log",
+    "title": "Litigation Log",
+    "department": "legal",
+    "classification": "restricted",
+    "allowed_roles": [
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "legal_compliance_calendar.md": {
+    "doc_id": "legal_compliance_calendar",
+    "title": "Compliance Calendar",
+    "department": "legal",
+    "classification": "restricted",
+    "allowed_roles": [
+      "hr_manager",
+      "finance_manager",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "legal_record_retention.txt": {
+    "doc_id": "legal_record_retention",
+    "title": "Record Retention Schedule",
+    "department": "legal",
+    "classification": "internal",
+    "allowed_roles": [
+      "employee",
+      "hr_manager",
+      "finance_manager",
+      "engineering_lead",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "legal_ip_policy.docx": {
+    "doc_id": "legal_ip_policy",
+    "title": "Intellectual Property Policy",
+    "department": "legal",
+    "classification": "internal",
+    "allowed_roles": [
+      "employee",
+      "engineering_lead",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "legal_license_agreements.pdf": {
+    "doc_id": "legal_license_agreements",
+    "title": "Software License Agreements",
+    "department": "legal",
+    "classification": "restricted",
+    "allowed_roles": [
+      "engineering_lead",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "exec_board_minutes.pdf": {
+    "doc_id": "exec_board_minutes",
+    "title": "Board Meeting Minutes",
+    "department": "executive",
+    "classification": "restricted",
+    "allowed_roles": [
+      "executive"
+    ]
+  },
+  "exec_strategic_plan.md": {
+    "doc_id": "exec_strategic_plan",
+    "title": "Three-Year Strategic Plan",
+    "department": "executive",
+    "classification": "restricted",
+    "allowed_roles": [
+      "executive"
+    ]
+  },
+  "exec_acquisition_pipeline.docx": {
+    "doc_id": "exec_acquisition_pipeline",
+    "title": "Acquisition Pipeline",
+    "department": "executive",
+    "classification": "restricted",
+    "allowed_roles": [
+      "executive"
+    ]
+  },
+  "exec_succession_plan.docx": {
+    "doc_id": "exec_succession_plan",
+    "title": "Succession Plan",
+    "department": "executive",
+    "classification": "restricted",
+    "allowed_roles": [
+      "executive"
+    ]
+  },
+  "exec_capital_allocation.md": {
+    "doc_id": "exec_capital_allocation",
+    "title": "Capital Allocation Framework",
+    "department": "executive",
+    "classification": "restricted",
+    "allowed_roles": [
+      "finance_manager",
+      "executive"
+    ]
+  },
+  "exec_risk_register.pdf": {
+    "doc_id": "exec_risk_register",
+    "title": "Enterprise Risk Register",
+    "department": "executive",
+    "classification": "restricted",
+    "allowed_roles": [
+      "executive"
+    ]
+  },
+  "exec_expansion_plan.txt": {
+    "doc_id": "exec_expansion_plan",
+    "title": "Expansion Plan",
+    "department": "executive",
+    "classification": "restricted",
+    "allowed_roles": [
+      "executive"
+    ]
+  },
+  "exec_q4_okrs.md": {
+    "doc_id": "exec_q4_okrs",
+    "title": "Q4 Objectives",
+    "department": "executive",
+    "classification": "restricted",
+    "allowed_roles": [
+      "finance_manager",
+      "executive"
+    ]
+  },
+  "hr_workforce_handbook.md": {
+    "doc_id": "hr_workforce_handbook",
+    "title": "Workforce Operations Handbook",
+    "department": "hr",
+    "classification": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr_manager",
+      "finance_manager",
+      "engineering_lead",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "finance_controls_manual.md": {
+    "doc_id": "finance_controls_manual",
+    "title": "Financial Controls Manual",
+    "department": "finance",
+    "classification": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr_manager",
+      "finance_manager",
+      "engineering_lead",
+      "legal_manager",
+      "executive"
+    ]
+  },
+  "eng_service_operations.md": {
+    "doc_id": "eng_service_operations",
+    "title": "Service Operations Handbook",
+    "department": "engineering",
+    "classification": "internal",
+    "allowed_roles": [
+      "intern",
+      "employee",
+      "hr_manager",
+      "finance_manager",
+      "engineering_lead",
+      "legal_manager",
+      "executive"
+    ]
+  }
+}
