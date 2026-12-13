@@ -86,7 +86,7 @@ jobs:
         with:
           name: eval-results
           path: results/offline/hashing/metrics.md
-          retention-days: 7
+          retention-days: 90
 
   live-llm-evals:
     name: Full Live OpenRouter Quality Gate
@@ -148,4 +148,4 @@ jobs:
         with:
           name: live-results
           path: results/live/openrouter/metrics.md
-          retention-days: 7
+          retention-days: 90

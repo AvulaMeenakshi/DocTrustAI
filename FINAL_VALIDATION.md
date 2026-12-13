@@ -24,7 +24,7 @@ The final recorded live evaluation passed all configured quality gates without l
 | Experiments notebook | PASS — 6/6 cells |
 | Demo notebook | PASS — 5/5 cells |
 | Uninterrupted final validation script | Pending verification |
-| GitHub-hosted CI | Pending verification |
+| GitHub-hosted CI | PASS — both jobs, run #1 |
 
 ## 2. Validation Environment
 
@@ -43,7 +43,7 @@ The final recorded live evaluation passed all configured quality gates without l
 | Chunking strategy | Structure-aware |
 | Offline test double | Deterministic hashing embeddings |
 
-All reported final validation results were obtained through actual local execution.
+The local results in Sections 3–14 were obtained through local execution. GitHub-hosted results are separately documented in Section 15.
 
 ## 3. Dataset Validation
 
@@ -116,7 +116,7 @@ The test suite verifies:
 - OpenRouter embedding response validation.
 - Security regression detection.
 
-## 5. Final Live OpenRouter Evaluation
+## 5. Final Local Live OpenRouter Evaluation
 
 The final live evaluation used real OpenRouter embeddings and generation over the complete evaluation dataset.
 
@@ -147,7 +147,7 @@ All gates passed.
 
 The answer correctness, citation accuracy and faithfulness measurements are automated evidence-based evaluation results. They are not independent human assessments or guarantees of equivalent performance on unseen datasets.
 
-## 6. Stage-Level Performance
+## 6. Local Stage-Level Performance
 
 | Processing stage | p50 (ms) | p95 (ms) |
 |---|---:|---:|
@@ -172,7 +172,7 @@ Conditional semantic verification contributes additional latency for selected qu
 
 Stage-level percentiles are calculated independently and should not be summed to derive total latency percentiles.
 
-## 7. Offline Baseline Evaluation
+## 7. Local Offline Baseline Evaluation
 
 The offline evaluation uses deterministic hashing embeddings and extractive answer selection.
 
@@ -535,16 +535,68 @@ The repository requires an `OPENROUTER_API_KEY` GitHub Actions secret for live e
 
 Repository secrets must not be exposed to untrusted fork pull requests.
 
-### Pending CI verification
+### Verified GitHub Actions execution
 
-- Push the final project to GitHub.
-- Configure the OpenRouter repository secret.
-- Execute the GitHub Actions workflow.
-- Verify offline and live CI job results.
-- Verify that an intentionally introduced regression fails CI.
-- Configure required status checks where applicable.
+| Run detail | Result |
+|---|---|
+| Date | December 13, 2026 |
+| Workflow | `evals` #1 |
+| Branch | `main` |
+| Commit | `a623f2a` |
+| Trigger | Push |
+| Overall status | SUCCESS |
+| Offline Quality and Security Gate | PASS — 47 seconds |
+| Full Live OpenRouter Quality Gate | PASS — 2 minutes 10 seconds |
+| Total workflow duration | 2 minutes 14 seconds |
+| Artifacts | 2 (`eval-results`, `live-results`) |
 
-Local regression detection has been verified. Successful GitHub-hosted workflow execution has not yet been established.
+[Verified GitHub Actions run #1](https://github.com/AvulaMeenakshi/DocTrustAI/actions/runs/49123365507)
+
+### Hosted evaluation metrics
+
+The following values are transcribed from the successful workflow summary. Local results are retained separately above.
+
+| Metric | Offline CI | Live CI | Required full-quality gate |
+|---|---:|---:|---:|
+| Recall@1 | 0.966 | 1.000 | — |
+| Recall@3 | 1.000 | 1.000 | — |
+| Recall@5 | 1.000 | 1.000 | ≥ 0.90 |
+| MRR | 0.983 | 1.000 | ≥ 0.70 |
+| Answer-chunk hit@5 | 1.000 | 1.000 | ≥ 0.90 |
+| Answer correctness | 0.897 | 1.000 | ≥ 0.90 |
+| Citation accuracy | 0.897 | 1.000 | ≥ 0.95 |
+| Faithfulness | 0.897 | 1.000 | ≥ 0.98 |
+| Refusal accuracy (all) | 1.000 | 1.000 | 1.00 |
+| Permission-trap refusal | 1.000 | 1.000 | — |
+| Unanswerable refusal | 1.000 | 1.000 | — |
+| Permission leak rate | 0.000 | 0.000 | 0.00 |
+| Latency p50 (ms) | 2.6 | 821.4 | ≤ 1,500 |
+| Latency p95 (ms) | 7.6 | 1,646.6 | ≤ 5,000 |
+
+The offline safety gate passed; the three offline answer-quality metrics remain below the full-quality thresholds. All live gates passed.
+
+### Local versus hosted live latency
+
+| Metric | Local (ms) | GitHub CI (ms) | Observed reduction |
+|---|---:|---:|---:|
+| p50 | 1,482.0 | 821.4 | 44.6% |
+| p95 | 2,388.2 | 1,646.6 | 31.1% |
+
+Hosted median latency had 678.6 ms of headroom and hosted p95 had 3,353.4 ms of headroom. These are observations across different execution environments, not evidence of a code optimization or guaranteed future latency.
+
+### Hosted security regression verification
+
+The workflow summary explicitly reported:
+
+> Intentional permission-filter bypass correctly rejected.
+
+The offline job verified that the intentionally broken evaluation returned a failure and that the permission-leakage gate detected the regression. The overall workflow remained green because the expected failure was correctly detected. This is not evidence of a separate failed pull-request workflow.
+
+### Artifact retention and remaining checks
+
+Run #1 generated two metrics artifacts with seven-day retention. Both upload steps have subsequently been updated locally to request 90-day retention, within the repository's displayed 90-day limit. The updated configuration has not yet been pushed or verified in a new run. Existing artifacts retain their original expiration.
+
+The successful push-triggered workflow is verified. Pull-request-triggered execution, a separate failing regression pull request, and required branch-protection checks remain unverified. Live execution requires a trusted context and the configured repository secret.
 
 ## 16. Reproducing Validation
 
@@ -593,10 +645,10 @@ Preserve the following genuine validation artifacts:
 | Regression evaluation reports | Security regression detection |
 | `experiments.ipynb` | Executed experimental evidence |
 | `demo.ipynb` | Executed application demonstration |
-| GitHub Actions logs | Hosted CI evidence, once available |
+| GitHub Actions logs | Hosted CI evidence — verified run #1 |
 | Loom recording | Final assignment demonstration, once recorded |
 
-Generated evaluation reports are stored under `results/`.
+Generated evaluation reports are stored under `results/`. Curated local metrics are committed in `docs/validation/live_metrics.md` and `docs/validation/offline_metrics.md`. Hosted metrics are recorded in Section 15. Download the two run #1 artifacts before their original seven-day expiration; local download completion has not been confirmed.
 
 Execution traces may contain full prompts, document excerpts and retrieved evidence. Preserve sensitive traces privately.
 
@@ -611,12 +663,12 @@ Do not commit API credentials, `.env` files or sensitive production data.
 5. Retrieval timing comparisons may be affected by embedding-cache reuse.
 6. Correctness, citation accuracy and faithfulness are automated evaluation proxies.
 7. Conditional semantic verification may introduce additional API latency and cost.
-8. The live p50 latency has only 18 ms of headroom.
+8. Local live p50 latency had only 18 ms of headroom; hosted run #1 had 678.6 ms. Neither guarantees future latency.
 9. External API performance and model responses may vary between runs.
 10. Zero measured permission leakage does not constitute a formal security guarantee.
 11. The synthetic corpus does not establish production-scale performance.
 12. Uninterrupted post-correction validation-script execution remains unverified.
-13. GitHub-hosted CI execution remains pending.
+13. GitHub-hosted push-triggered CI passed; pull-request execution, branch protection, a separate failing regression PR and the updated artifact retention remain unverified.
 14. The actual notebook output content still requires final submission review.
 
 ## 19. Final Acceptance Summary
@@ -646,6 +698,8 @@ The final recorded live evaluation achieved:
 
 **Notebook execution status: PASS.**
 
-**GitHub CI status: PENDING VERIFICATION.**
+**GitHub CI status: PASS — both jobs in run #1 (`a623f2a`).**
+
+Hosted live evaluation reproduced the reported perfect retrieval, answer-quality and refusal metrics with zero measured permission leakage, p50 of 821.4 ms and p95 of 1,646.6 ms. The hosted security regression check also passed.
 
 The project demonstrates genuine iterative improvement, permission-aware retrieval, evidence-backed answer generation, measurable security controls and reproducible evaluation without lowering configured thresholds or removing difficult evaluation questions.

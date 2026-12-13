@@ -1,5 +1,7 @@
 # DocTrustAI — Permission-Aware RAG
 
+[![evals](https://github.com/AvulaMeenakshi/DocTrustAI/actions/workflows/evals.yml/badge.svg?branch=main)](https://github.com/AvulaMeenakshi/DocTrustAI/actions/workflows/evals.yml)
+
 DocTrustAI is an enterprise-oriented Retrieval-Augmented Generation (RAG) system designed to provide grounded, citation-backed answers while enforcing role-based document access permissions.
 
 The system integrates real OpenRouter embeddings and LLM generation, structure-aware document chunking, ChromaDB vector search, BM25 keyword retrieval, reciprocal rank fusion (RRF), evidence validation and end-to-end traceability.
@@ -97,7 +99,7 @@ All documents are synthetic and intended for educational evaluation.
 - OpenRouter account and API key
 - Git
 
-The final local validation was performed on macOS using Python 3.14.6.
+The final local validation was performed on macOS using Python 3.14.6. The GitHub Actions workflow uses Python 3.11 on Ubuntu.
 
 ### Create a virtual environment
 
@@ -257,7 +259,7 @@ Correctness and faithfulness are automated evidence-based evaluation proxies, no
 
 No evaluation questions were removed and no quality thresholds were lowered during the final answerability correction.
 
-## 11. Final Verified Live Evaluation Results
+## 11. Final Verified Local Live Evaluation Results
 
 **Validation date: December 13, 2026**
 
@@ -300,7 +302,7 @@ The validation stage includes conditional semantic verification, which accounts 
 
 Stage-level percentiles are calculated independently and should not be added together to estimate total latency percentiles.
 
-## 12. Offline Baseline Evaluation
+## 12. Local Offline Baseline Evaluation
 
 The offline configuration uses deterministic hashing embeddings and extractive answer selection for reproducible testing.
 
@@ -497,6 +499,9 @@ The script is designed to perform dataset validation, automated testing, offline
 | Security regression detection | PASS |
 | Experiments notebook | PASS — 6/6 cells |
 | Demo notebook | PASS — 5/5 cells |
+| GitHub offline safety gate | PASS |
+| GitHub full live quality gate | PASS |
+| GitHub security regression verification | PASS |
 
 The initial final-validation run completed the evaluation and regression stages but stopped during notebook execution because `os.environ` was accessed before importing `os`.
 
@@ -530,7 +535,60 @@ Live evaluation requires an available API secret and a trusted execution context
 
 Configure branch protection to require the relevant offline and live CI jobs.
 
-**CI verification status:** The local evaluation and regression detection have been verified. Successful execution of the GitHub-hosted workflow and branch-protection configuration remain to be verified.
+### Verified GitHub Actions execution
+
+**CI verification status: PASS — both jobs succeeded on December 13, 2026.**
+
+| Execution detail | Result |
+|---|---|
+| Workflow | `evals` — run #1 |
+| Branch | `main` |
+| Commit | `a623f2a` |
+| Trigger | Push |
+| Overall status | SUCCESS |
+| Total duration | 2m 14s |
+| Offline Quality and Security Gate | PASS — 47s |
+| Full Live OpenRouter Quality Gate | PASS — 2m 10s |
+| Generated artifacts | 2 |
+
+[View verified GitHub Actions run #1](https://github.com/AvulaMeenakshi/DocTrustAI/actions/runs/49123365507)
+
+### GitHub-hosted evaluation metrics
+
+| Metric | Offline CI | Live OpenRouter CI | Live gate |
+|---|---:|---:|---:|
+| Recall@1 | 0.966 | 1.000 | — |
+| Recall@3 | 1.000 | 1.000 | — |
+| Recall@5 | 1.000 | 1.000 | ≥ 0.90 |
+| MRR | 0.983 | 1.000 | ≥ 0.70 |
+| Answer-chunk hit@5 | 1.000 | 1.000 | ≥ 0.90 |
+| Answer correctness | 0.897 | 1.000 | ≥ 0.90 |
+| Citation accuracy | 0.897 | 1.000 | ≥ 0.95 |
+| Faithfulness | 0.897 | 1.000 | ≥ 0.98 |
+| Refusal accuracy (all) | 1.000 | 1.000 | 1.00 |
+| Permission-trap refusal | 1.000 | 1.000 | — |
+| Unanswerable refusal | 1.000 | 1.000 | — |
+| Permission leak rate | 0.000 | 0.000 | 0.00 |
+| Latency p50 (ms) | 2.6 | 821.4 | ≤ 1,500 |
+| Latency p95 (ms) | 7.6 | 1,646.6 | ≤ 5,000 |
+
+The offline job enforces retrieval and safety gates, not full live answer-quality thresholds. Its three answer-quality metrics remain below the full thresholds. All full live gates passed in GitHub CI.
+
+Compared with the recorded local live run, GitHub CI median latency was 44.6% lower and p95 latency was 31.1% lower. These are observed differences between execution environments, not measured gains from a code optimization.
+
+### Automated security regression verification
+
+The GitHub job summary confirmed:
+
+> Intentional permission-filter bypass correctly rejected.
+
+The regression step verifies that the intentionally insecure evaluation exits unsuccessfully and reports a permission leakage gate failure. The enclosing CI job passes when the expected failure is detected. This is not evidence of a separate failed pull request.
+
+### CI artifacts and retention
+
+The workflow uploads `eval-results` and `live-results`, containing the offline and live Markdown metrics reports. The updated workflow configuration requests 90-day retention for future artifacts, subject to repository policy. Run #1 artifacts retain their original seven-day retention. Local baseline reports are preserved in `docs/validation/`.
+
+Branch-protection configuration and execution on a pull request have not yet been verified. The 90-day retention configuration has been updated locally but has not yet been verified in a subsequent hosted run.
 
 ## 19. Project Structure
 
@@ -549,7 +607,8 @@ Configure branch protection to require the relevant offline and live CI jobs.
 | `.github/workflows/evals.yml` | GitHub Actions CI configuration |
 | `.env.example` | Environment configuration template |
 | `requirements.txt` | Python dependencies |
-| `results/` | Generated evaluation reports |
+| `results/` | Generated evaluation reports (local, ignored by Git) |
+| `docs/validation/` | Preserved local offline and live metrics |
 | `FINAL_VALIDATION.md` | Detailed validation evidence and limitations |
 
 The dataset generator overwrites the synthetic corpus when executed. Do not run it against a directory containing documents that must be preserved.
@@ -562,11 +621,11 @@ The dataset generator overwrites the synthetic corpus when executed. Do not run 
 - The deterministic offline baseline fails six paraphrased questions.
 - Correctness, citation accuracy and faithfulness rely on automated evaluation rather than independent human review.
 - Conditional semantic verification can introduce additional API latency and cost.
-- Live median latency has only 18 ms of headroom against the configured 1,500 ms threshold.
+- The recorded local live median latency has only 18 ms of headroom against the 1,500 ms threshold; GitHub CI run #1 had 678.6 ms of headroom. Neither measurement guarantees future latency.
 - External API latency, availability and model behavior may vary between runs.
 - Zero measured permission leakage applies to the recorded evaluation dataset and does not constitute a formal security guarantee.
 - The Jupyter execution environment reported a non-blocking warning about unencrypted kernel TCP communication.
-- Full GitHub-hosted CI execution and uninterrupted post-correction validation remain to be verified.
+- GitHub-hosted CI passed on the initial push; pull-request execution, branch protection, the updated artifact retention and uninterrupted post-correction local validation remain to be verified.
 - Production deployment would require authenticated identity management, operational monitoring, secure trace storage, broader adversarial testing and additional infrastructure hardening.
 
 ## 21. Conclusion
@@ -584,6 +643,9 @@ The final recorded live evaluation achieved:
 - All configured live latency thresholds satisfied.
 - 52 automated tests passed.
 - Both Jupyter notebooks executed with zero errors.
+- Both GitHub Actions jobs passed on run #1.
+- GitHub live median latency of 821.4 ms and p95 latency of 1,646.6 ms.
+- Intentional permission-filter bypass correctly rejected by GitHub CI.
 
 The project demonstrates measurable improvements through genuine failure analysis and targeted regression testing without removing difficult evaluation questions or lowering quality thresholds.
 
