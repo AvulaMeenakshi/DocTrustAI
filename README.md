@@ -590,6 +590,31 @@ The workflow uploads `eval-results` and `live-results`, containing the offline a
 
 Branch-protection configuration and execution on a pull request have not yet been verified. The 90-day retention configuration has been updated locally but has not yet been verified in a subsequent hosted run.
 
+### Committed Evaluation Evidence
+
+The final local evaluation reports are available directly
+in the repository:
+
+- [Live OpenRouter Evaluation Results](docs/validation/live_metrics.md)
+- [Offline Evaluation Results](docs/validation/offline_metrics.md)
+- [Detailed Final Validation Report](FINAL_VALIDATION.md)
+
+The final local live evaluation passed all configured
+quality gates across 92 evaluation questions.
+
+- Recall@5: 1.000
+- Answer correctness: 1.000
+- Citation accuracy: 1.000
+- Faithfulness: 1.000
+- Refusal accuracy: 1.000
+- Permission leak rate: 0.000
+- p50 latency: 1482.0 ms
+- p95 latency: 2388.2 ms
+
+Raw execution traces and temporary evaluation outputs
+are intentionally excluded from version control to
+protect sensitive diagnostic information.
+
 ## 19. Project Structure
 
 | File or directory | Responsibility |
