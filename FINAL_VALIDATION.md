@@ -23,7 +23,7 @@ The final recorded live evaluation passed all configured quality gates without l
 | Security regression detection | PASS |
 | Experiments notebook | PASS — 6/6 cells |
 | Demo notebook | PASS — 5/5 cells |
-| Uninterrupted final validation script | Pending verification |
+| Uninterrupted final validation script | PASS — exit code 0 |
 | GitHub-hosted CI | PASS — both jobs, run #1 |
 
 ## 2. Validation Environment
@@ -500,7 +500,7 @@ Both notebooks were subsequently executed individually and verified successfully
 
 No changes to the core RAG pipeline were required for this correction.
 
-All individual validation stages have been completed, but an uninterrupted execution of the entire validation script after the notebook correction remains unverified.
+All individual validation stages and the complete uninterrupted validation script were successfully executed on December 14, 2026, against commit `6c7ba61`. Both Jupyter notebooks executed successfully, and the script returned exit code `0`.
 
 ### Non-blocking warnings
 
@@ -667,9 +667,8 @@ Do not commit API credentials, `.env` files or sensitive production data.
 9. External API performance and model responses may vary between runs.
 10. Zero measured permission leakage does not constitute a formal security guarantee.
 11. The synthetic corpus does not establish production-scale performance.
-12. Uninterrupted post-correction validation-script execution remains unverified.
-13. GitHub-hosted push-triggered CI passed; pull-request execution, branch protection, a separate failing regression PR and the updated artifact retention remain unverified.
-14. The actual notebook output content still requires final submission review.
+12. GitHub-hosted push-triggered CI passed; pull-request execution, branch protection, a separate failing regression PR and the updated artifact retention remain unverified.
+13. The latest regenerated notebook outputs should be reviewed before recording.
 
 ## 19. Final Acceptance Summary
 
@@ -703,3 +702,31 @@ The final recorded live evaluation achieved:
 Hosted live evaluation reproduced the reported perfect retrieval, answer-quality and refusal metrics with zero measured permission leakage, p50 of 821.4 ms and p95 of 1,646.6 ms. The hosted security regression check also passed.
 
 The project demonstrates genuine iterative improvement, permission-aware retrieval, evidence-backed answer generation, measurable security controls and reproducible evaluation without lowering configured thresholds or removing difficult evaluation questions.
+## 20. Final Uninterrupted Validation — December 14, 2026
+
+Executed against commit `6c7ba61` using `bash scripts/final_validate.sh`. The script completed without interruption and returned exit code `0`.
+
+| Metric | Result |
+|---|---|
+| Dataset validation | PASS |
+| Automated tests | 52/52 passed in 3.79 seconds |
+| Offline retrieval and security gates | PASS |
+| Full offline answer-quality gates | NOT PASSED |
+| Full live OpenRouter quality gates | PASS |
+| Recall@1, @3, @5 | 1.000 |
+| MRR | 1.000 |
+| Answer-chunk hit@5 | 1.000 |
+| Answer correctness | 1.000 |
+| Citation accuracy | 1.000 |
+| Faithfulness | 1.000 |
+| Refusal accuracy (all, permission traps, unanswerable) | 1.000 |
+| Permission leak rate | 0.000 |
+| Latency p50 | 1471.7 ms |
+| Latency p95 | 2292.8 ms |
+| Experiments notebook execution | PASS |
+| Demo notebook execution | PASS |
+| Final script exit code | 0 |
+
+The intentional permission-filter bypass produced refusal accuracy of 0.3824 and permission leak rate of 0.7391, failing the gates as expected. These are deliberately insecure configuration results, not healthy-system metrics.
+
+The earlier committed reports remain historical baseline evidence. This additional run uses the same development evaluation dataset, not an independent held-out set. Offline answer correctness, citation accuracy and faithfulness remain 0.8966; all live gates passed without changing thresholds. The local p50 margin remains narrow, and future API latency may vary.

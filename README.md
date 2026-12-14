@@ -507,7 +507,7 @@ The initial final-validation run completed the evaluation and regression stages 
 
 The notebook import order was corrected, both notebooks were executed separately, and their saved outputs were verified to contain 11 executed code cells with zero execution errors.
 
-All individual validation stages have been completed. A fresh uninterrupted execution of the entire validation script has not yet been verified after the notebook correction.
+All individual validation stages and the complete uninterrupted validation script were successfully executed on December 14, 2026, against commit `6c7ba61`. The script completed with exit code `0`, including successful execution of both Jupyter notebooks.
 
 Evaluation reports are generated under `results/`.
 
@@ -588,32 +588,15 @@ The regression step verifies that the intentionally insecure evaluation exits un
 
 The workflow uploads `eval-results` and `live-results`, containing the offline and live Markdown metrics reports. The updated workflow configuration requests 90-day retention for future artifacts, subject to repository policy. Run #1 artifacts retain their original seven-day retention. Local baseline reports are preserved in `docs/validation/`.
 
-Branch-protection configuration and execution on a pull request have not yet been verified. The 90-day retention configuration has been updated locally but has not yet been verified in a subsequent hosted run.
+Branch-protection configuration and execution on a pull request have not yet been verified. The workflow requests 90-day artifact retention; actual artifact expiration under that policy has not been independently verified.
 
 ### Committed Evaluation Evidence
-
-The final local evaluation reports are available directly
-in the repository:
 
 - [Live OpenRouter Evaluation Results](docs/validation/live_metrics.md)
 - [Offline Evaluation Results](docs/validation/offline_metrics.md)
 - [Detailed Final Validation Report](FINAL_VALIDATION.md)
 
-The final local live evaluation passed all configured
-quality gates across 92 evaluation questions.
-
-- Recall@5: 1.000
-- Answer correctness: 1.000
-- Citation accuracy: 1.000
-- Faithfulness: 1.000
-- Refusal accuracy: 1.000
-- Permission leak rate: 0.000
-- p50 latency: 1482.0 ms
-- p95 latency: 2388.2 ms
-
-Raw execution traces and temporary evaluation outputs
-are intentionally excluded from version control to
-protect sensitive diagnostic information.
+The preserved local live baseline passed all configured gates across 92 questions, with retrieval and answer-quality metrics of 1.000, refusal accuracy of 1.000, permission leak rate of 0.000, p50 latency of 1482.0 ms and p95 latency of 2388.2 ms. Raw traces and temporary outputs are intentionally excluded from version control.
 
 ## 19. Project Structure
 
@@ -650,7 +633,7 @@ The dataset generator overwrites the synthetic corpus when executed. Do not run 
 - External API latency, availability and model behavior may vary between runs.
 - Zero measured permission leakage applies to the recorded evaluation dataset and does not constitute a formal security guarantee.
 - The Jupyter execution environment reported a non-blocking warning about unencrypted kernel TCP communication.
-- GitHub-hosted CI passed on the initial push; pull-request execution, branch protection, the updated artifact retention and uninterrupted post-correction local validation remain to be verified.
+- GitHub-hosted CI passed across multiple runs. Uninterrupted post-correction local validation completed successfully on December 14, 2026, with exit code `0`. Pull-request execution, branch protection and actual artifact expiration under the updated retention policy remain unverified.
 - Production deployment would require authenticated identity management, operational monitoring, secure trace storage, broader adversarial testing and additional infrastructure hardening.
 
 ## 21. Conclusion
