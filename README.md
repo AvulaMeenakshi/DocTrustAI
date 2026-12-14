@@ -47,6 +47,73 @@ Developed as part of the Airtribe AI Engineering Milestone 2 assignment, DocTrus
 
 ## 3. System Architecture
 
+```mermaid
+flowchart TD
+    subgraph ING["1. Document Ingestion and Indexing"]
+        A["Company Documents<br/>PDF · DOCX · TXT · Markdown"]
+        B["Milestone 1 File Tools<br/>Text Extraction"]
+        C["Structure-Aware Chunking<br/>Headings · Sections · Tables"]
+        D["Metadata and Access Rules<br/>Default-Deny Policy"]
+        E["OpenRouter Embeddings"]
+        F[("ChromaDB Vector Store")]
+        G[("BM25 Keyword Index")]
+        A --> B --> C --> D
+        D --> E --> F
+        D --> G
+    end
+
+    subgraph RET["2. Permission-Aware Hybrid Retrieval"]
+        H["User Question + Role"]
+        I["Role Validation and Access Filtering"]
+        J["Semantic Search"]
+        K["BM25 Keyword Search"]
+        L["Reciprocal Rank Fusion"]
+        M["Top-5 Authorized Evidence Chunks"]
+        H --> I
+        I --> J
+        I --> K
+        F --> J
+        G --> K
+        J --> L
+        K --> L
+        L --> M
+    end
+
+    subgraph QA["3. Grounded Answer Generation"]
+        N["OpenRouter LLM<br/>Evidence Selection"]
+        O["Citation, Qualifier and<br/>Conditional Semantic Verification"]
+        P{"Grounding Valid?"}
+        Q["Grounded Answer<br/>With Citations"]
+        R["Generic Refusal"]
+        S["Structured JSON Response"]
+        M --> N --> O --> P
+        P -->|Yes| Q
+        P -->|No| R
+        Q --> S
+        R --> S
+    end
+
+    subgraph OBS["4. Observability and Quality Assurance"]
+        T["Execution Traces<br/>Scores · Prompts · Latencies"]
+        U["Evaluation Framework<br/>Quality · Security · Performance"]
+        V["GitHub Actions<br/>Automated Quality Gates"]
+        T --> U --> V
+    end
+
+    S --> T
+
+    classDef ingest fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef retrieval fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    classDef generation fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef refusal fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef observe fill:#fef3c7,stroke:#d97706,color:#78350f
+
+    class A,B,C,D,E,F,G ingest
+    class H,I,J,K,L,M retrieval
+    class N,O,P,Q,S generation
+    class R refusal
+    class T,U,V observe
+```
 The RAG workflow consists of the following stages:
 
 1. Document ingestion and text extraction.
